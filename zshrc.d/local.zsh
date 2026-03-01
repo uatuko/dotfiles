@@ -17,6 +17,9 @@ if [ -d "${HOME}/root/opt/bin" ] ; then
 	p="${p:+${p}:}${HOME}/root/opt/bin"
 fi
 
+if [ -d "${HOME}/.local/bin" ] ; then
+	p="${p:+${p}:}${HOME}/.local/bin"
+fi
 
 PATH=${p:+${p}:}${PATH}
 
