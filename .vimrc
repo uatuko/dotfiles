@@ -1,9 +1,6 @@
 " .vimrc
 "
 
-" pathogen
-execute pathogen#infect()
-
 set t_Co=256
 colorscheme zenburn
 
@@ -38,46 +35,5 @@ highlight Search ctermfg=0 ctermbg=220
 " set Search highlighting on
 set hlsearch
 
-" tagbar
-nmap <F5> :TagbarToggle <CR>
-let g:tagbar_width     = 60
-let g:tagbar_autoclose = 1
-let g:tagbar_autofocus = 1
-let g:tagbar_compact   = 1
-
-" nerdtree
-nmap <F6> :NERDTreeFind <CR>
-nmap <F7> :NERDTreeToggle <CR>
-
 " typescript
 autocmd BufNewFile,BufRead *.ts setlocal filetype=typescript
-
-" tagbar for go (https://github.com/jstemmer/gotags)
-let g:tagbar_type_go = {
-	\ 'ctagstype' : 'go',
-	\ 'kinds'     : [
-		\ 'p:package',
-		\ 'i:imports:1',
-		\ 'c:constants',
-		\ 'v:variables',
-		\ 't:types',
-		\ 'n:interfaces',
-		\ 'w:fields',
-		\ 'e:embedded',
-		\ 'm:methods',
-		\ 'r:constructor',
-		\ 'f:functions'
-	\ ],
-	\ 'sro' : '.',
-	\ 'kind2scope' : {
-		\ 't' : 'ctype',
-		\ 'n' : 'ntype'
-	\ },
-	\ 'scope2kind' : {
-		\ 'ctype' : 't',
-		\ 'ntype' : 'n'
-	\ },
-	\ 'ctagsbin'  : 'gotags',
-	\ 'ctagsargs' : '-sort -silent'
-\ }
-
