@@ -14,6 +14,12 @@ if [ -d /opt/local/bin ] ; then
 	PATH="/opt/local/bin:/opt/local/sbin:/opt/local/libexec/gnubin${PATH:+:${PATH}}"
 fi
 
+# brew
+if [ -d /opt/homebrew/bin ] ; then
+	PATH="/opt/homebrew/bin:/opt/homebrew/opt/coreutils/libexec/gnubin${PATH:+:${PATH}}"
+	eval "$(brew shellenv)"
+fi
+
 
 # zplug
 source ~/.zplug/init.zsh
@@ -24,6 +30,11 @@ zplug uatuko/dotfiles, use:"zshrc.d/*", defer:2
 # pure
 zplug mafredri/zsh-async, from:github
 zplug sindresorhus/pure, use:pure.zsh, from:github, as:theme
+
+# [zplug] install
+if ! zplug check; then
+	zplug install
+fi
 
 # [zplug] load plugins
 zplug load
