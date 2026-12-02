@@ -9,14 +9,18 @@ setopt hist_ignore_all_dups
 setopt inc_append_history
 setopt share_history
 
-# macports
-if [ -d /opt/local/bin ] ; then
-	PATH="/opt/local/bin:/opt/local/sbin:/opt/local/libexec/gnubin${PATH:+:${PATH}}"
-fi
-
 # brew
 if [ -d /opt/homebrew/bin ] ; then
-	PATH="/opt/homebrew/bin:/opt/homebrew/opt/coreutils/libexec/gnubin${PATH:+:${PATH}}"
+	p="/opt/homebrew/bin"
+	if [ -d "/opt/homebrew/opt/coreutils/libexec/gnubin" ]; then
+		p="${p}:/opt/homebrew/opt/coreutils/libexec/gnubin"
+	fi
+
+	if [ -d "/opt/homebrew/opt/openjdk/bin" ]; then
+		p="${p}:/opt/homebrew/opt/openjdk/bin"
+	fi
+
+	PATH="${p:+${p}:}${PATH}"
 	eval "$(brew shellenv)"
 fi
 
